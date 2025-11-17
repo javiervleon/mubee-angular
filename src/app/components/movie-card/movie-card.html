@@ -1,0 +1,47 @@
+<!--
+  CONTENEDOR DE LA TARJETA
+  - w-full: (Eliminamos w-50) Ahora toma el ancho de la celda del grid.
+  - bg-gray-900: Fondo oscuro para la tarjeta.
+  - rounded-lg, overflow-hidden: Clave para que la imagen no se salga de los bordes redondeados.
+  - transition...: Efectos de hover que teníamos en el dashboard.
+-->
+<div
+  class="movie-card w-full bg-gray-900 rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:cursor-pointer"
+  (click)="viewDetail()"
+>
+  <!--
+    PÓSTER (LA SOLUCIÓN)
+    - w-full: La imagen toma el 100% del ancho de la tarjeta.
+    - h-[300px]: ¡Aquí está! Forzamos la altura a 300px.
+    - object-cover: Rellena el espacio de 300px, recortando si es necesario para evitar distorsión.
+  -->
+  <img
+    [src]="moviesService.getImageUrl(movie.poster_path)"
+    [alt]="movie.title"
+    class="poster w-full h-[400px] object-cover"
+  />
+
+  <!--
+    SECCIÓN DE INFORMACIÓN
+    - p-3: Padding interno.
+  -->
+  <div class="movie-info p-3">
+    <!--
+      Usamos flex justify-between para poner el rating a la izquierda
+      y el año a la derecha, en la misma línea.
+    -->
+    <div class="rating flex justify-between items-center">
+      <div class="flex items-center gap-1">
+        <span class="star text-lg">🍯</span>
+        <span class="font-bold text-yellow-400">{{ movie.vote_average.toFixed(1) }}</span>
+      </div>
+
+      <!--
+        Pipe de Fecha:
+        - Corregido a 'y' (Angular) en lugar de 'YYYY' (Moment.js).
+        - Estilo de texto sutil.
+      -->
+      <p class="release-date text-sm text-gray-400">{{ movie.release_date | date : 'y' }}</p>
+    </div>
+  </div>
+</div>

@@ -1,59 +1,150 @@
-# Mubee
+# 🎬 Mubee Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Dashboard de películas construido con Angular 20 y la API de The Movie Database (TMDB).
 
-## Development server
+## 🚀 Características
 
-To start a local development server, run:
+- ✅ Listado de películas populares, mejor valoradas, en cines y próximos estrenos
+- ✅ Buscador de películas en tiempo real
+- ✅ Vista detallada con información completa (rating, sinopsis, presupuesto, productoras, etc.)
+- ✅ Diseño responsive estilo Netflix
+- ✅ Paginación
+- ✅ Desarrollado con Angular 20 (Signals, Standalone Components)
 
-```bash
-ng serve
-```
+## 📋 Requisitos previos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js 20 o superior
+- npm o yarn
+- Cuenta en [The Movie Database (TMDB)](https://www.themoviedb.org/)
 
-## Code scaffolding
+## 🔧 Instalación
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+1. **Clonar el repositorio:**
 
 ```bash
-ng build
+git clone https://github.com/tu-usuario/movies-dashboard.git
+cd movies-dashboard
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+2. **Instalar dependencias:**
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
+3. **Configurar variables de entorno:**
 
-For end-to-end (e2e) testing, run:
+Copia el archivo `.env.example` y renómbralo a `.env`:
 
 ```bash
-ng e2e
+cp .env.example .env
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+4. **Obtener API Key de TMDB:**
 
-## Additional Resources
+   - Ve a [https://www.themoviedb.org/](https://www.themoviedb.org/)
+   - Crea una cuenta gratuita
+   - Ve a **Settings → API**
+   - Solicita una API key (elige "Developer")
+   - Copia tu API Key (v3 auth)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+5. **Editar el archivo .env:**
+
+Abre el archivo `.env` y reemplaza `your_api_key_here` con tu API key real:
+
+```env
+TMDB_API_KEY=tu_api_key_real_aqui
+TMDB_API_URL=https://api.themoviedb.org/3
+TMDB_IMAGE_URL=https://image.tmdb.org/t/p
+```
+
+## 🎯 Uso
+
+**Modo desarrollo:**
+
+```bash
+npm start
+```
+
+La aplicación estará disponible en `http://localhost:4200`
+
+**Build para producción:**
+
+```bash
+npm run build
+```
+
+Los archivos compilados estarán en el directorio `dist/`
+
+## 📁 Estructura del proyecto
+
+```
+movies-dashboard/
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   │   ├── movie-list/
+│   │   │   ├── movie-card/
+│   │   │   └── movie-detail/
+│   │   ├── models/
+│   │   │   └── movie.ts
+│   │   ├── services/
+│   │   │   └── movies.service.ts
+│   │   └── app.routes.ts
+│   └── environments/
+│       └── environment.example.ts
+├── .env.example
+├── .gitignore
+├── set-env.js
+└── README.md
+```
+
+## 🔒 Seguridad
+
+⚠️ **IMPORTANTE:** Nunca subas tu archivo `.env` con tu API key real a GitHub. El archivo `.gitignore` está configurado para ignorar este archivo automáticamente.
+
+Si accidentalmente subes tu API key:
+
+1. Revoca inmediatamente la API key en TMDB
+2. Genera una nueva API key
+3. Actualiza tu archivo `.env` local
+4. Considera usar `git-secrets` para prevenir futuros commits accidentales
+
+## 🛠️ Tecnologías utilizadas
+
+- **Angular 20** - Framework principal
+- **TypeScript 5.8** - Lenguaje de programación
+- **RxJS** - Programación reactiva
+- **TMDB API** - Datos de películas
+- **Signals** - Gestión de estado reactivo
+
+## 📝 Notas
+
+- Este proyecto usa **Signals** de Angular 20 para gestión de estado reactivo
+- Todos los componentes son **standalone** (sin NgModules)
+- La aplicación está en español (`es-ES`)
+
+## 📄 Licencia
+
+Este proyecto es de código abierto y está disponible bajo la Licencia MIT.
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Haz fork del proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📧 Contacto
+
+Tu Nombre - [@tu_twitter](https://twitter.com/tu_twitter)
+
+Link del proyecto: [https://github.com/tu-usuario/movies-dashboard](https://github.com/tu-usuario/movies-dashboard)
+
+## 🙏 Agradecimientos
+
+- [The Movie Database (TMDB)](https://www.themoviedb.org/) por proporcionar la API
+- [Angular](https://angular.dev/) por el framework

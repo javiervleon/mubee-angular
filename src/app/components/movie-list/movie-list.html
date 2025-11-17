@@ -1,0 +1,86 @@
+<div class="min-h-screen w-full p-4 sm:p-8">
+  <div class="container mx-auto">
+    <header class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+      <h1 class="text-3xl lg:text-4xl font-bold text-yellow-400">🐝 Mubee</h1>
+      <div class="search-bar w-full sm:w-auto">
+        <input
+          class="w-full sm:w-72 px-4 py-2 bg-gray-800 border-2 border-yellow-500 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-yellow-300 focus:ring-1 focus:ring-yellow-300 transition-colors duration-200"
+          type="text"
+          placeholder="Buscar películas..."
+          (input)="onSearch($event)"
+          [value]="searchQuery()"
+        />
+      </div>
+    </header>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-8">
+      <button
+        [class]="selectedCategory() === 'popular' ? 'btn-category-active' : 'btn-category-inactive'"
+        (click)="selectCategory('popular')"
+      >
+        Populares
+      </button>
+      <button
+        [class]="
+          selectedCategory() === 'top_rated' ? 'btn-category-active' : 'btn-category-inactive'
+        "
+        (click)="selectCategory('top_rated')"
+      >
+        Mejor Valoradas
+      </button>
+      <button
+        [class]="
+          selectedCategory() === 'now_playing' ? 'btn-category-active' : 'btn-category-inactive'
+        "
+        (click)="selectCategory('now_playing')"
+      >
+        En cines
+      </button>
+      <button
+        [class]="
+          selectedCategory() === 'upcoming' ? 'btn-category-active' : 'btn-category-inactive'
+        "
+        (click)="selectCategory('upcoming')"
+      >
+        Próximos Estrenos
+      </button>
+    </div>
+
+    @if (loading()) {
+    <div class="flex justify-center items-center py-20">
+      <p class="text-2xl font-semibold text-gray-500 animate-pulse">Cargando películas...</p>
+    </div>
+    } @if (!loading()) {
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (movie of movies(); track movie.id) {
+
+      <app-movie-card [movie]="movie" class="w-full"></app-movie-card>
+      }
+    </div>
+    } @if (!loading() && movies().length > 0) {
+
+    <div class="flex justify-center items-center gap-4 mt-12">
+      <button
+        class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="previousPage()"
+        [disabled]="currentPage() === 1"
+      >
+        ← Anterior
+      </button>
+
+      <span class="text-gray-400 font-medium">
+        Página {{ currentPage() }} de {{ totalPages() }}
+      </span>
+
+      <button
+        class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="nextPage()"
+        [disabled]="currentPage() === totalPages()"
+      >
+        Siguiente →
+      </button>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,178 @@
+<!--
+  ESTADO DE CARGA
+  - Lo ponemos primero, centrado en toda la pantalla.
+-->
+@if (loading()) {
+<div class="flex justify-center items-center min-h-screen w-full">
+  <p class="text-3xl text-gray-500 animate-pulse">Cargando detalles...</p>
+</div>
+}
+
+<!--
+  CONTENEDOR DE DETALLE
+  - Solo se muestra si la película ha cargado.
+  - 'relative' es clave para posicionar el fondo y el contenido.
+-->
+@if (movie()) {
+<!-- Usamos min-h-screen para que ocupe al menos toda la pantalla -->
+<div class="detail-container relative min-h-screen w-full">
+  <!--
+    FONDO (BACKDROP)
+    - 'absolute inset-0': Lo posiciona detrás de todo.
+    - 'filter blur-lg opacity-30': El efecto de desenfoque y opacidad.
+    - '-z-10': Asegura que esté en el fondo.
+  -->
+  <div
+    class="backdrop absolute inset-0 bg-cover bg-center filter blur-lg opacity-30 -z-10"
+    [style.backgroundImage]="
+      'url(' + moviesService.getImageUrl(movie()!.backdrop_path, 'original') + ')'
+    "
+  ></div>
+
+  <!--
+    SUPERPOSICIÓN DE GRADIENTE
+    - Se superpone al fondo para oscurecerlo y que el texto resalte.
+    - Gradiente de nuestro color de fondo a transparente y de nuevo a fondo.
+  -->
+  <div
+    class="backdrop-overlay absolute inset-0 -z-10 bg-gradient-to-b from-[#0f0f0f] via-[#0f0f0f]/80 to-[#0f0f0f]"
+  ></div>
+
+  <!--
+    BOTÓN DE VOLVER
+    - 'absolute z-20': Lo pone por encima de todo.
+    - Estilo "Mubee" (amarillo).
+  -->
+  <button
+    class="absolute top-4 left-4 sm:top-8 sm:left-8 z-20 px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-300 transition-colors"
+    (click)="goBack()"
+  >
+    ← Volver
+  </button>
+
+  <!--
+    CONTENIDO PRINCIPAL
+    - 'relative z-10': Lo pone sobre el fondo y la superposición.
+    - 'container mx-auto': Centra el contenido.
+    - 'flex flex-col md:flex-row': Apilado en móvil, en fila en desktop.
+    - 'pt-24': Padding superior para dejar espacio al botón de "Volver".
+  -->
+  <div
+    class="content relative z-10 container mx-auto px-4 sm:px-8 pt-24 pb-16 flex flex-col md:flex-row gap-8 lg:gap-12"
+  >
+    <!-- SECCIÓN DEL PÓSTER -->
+    <div class="poster-section w-full md:w-1/3 lg:w-1/4 flex-shrink-0">
+      <!-- Centrado en móvil, alineado arriba en desktop -->
+      <img
+        [src]="moviesService.getImageUrl(movie()!.poster_path, 'w500')"
+        [alt]="movie()!.title"
+        class="w-64 sm:w-80 md:w-full mx-auto md:mx-0 rounded-lg shadow-2xl"
+      />
+    </div>
+
+    <!-- SECCIÓN DE INFORMACIÓN -->
+    <div class="info-section w-full md:w-2/3 lg:w-3/4 flex flex-col gap-5">
+      <!-- TÍTULOS -->
+      <h1 class="text-4xl lg:text-6xl font-extrabold text-white">{{ movie()!.title }}</h1>
+      <h3 class="text-2xl lg:text-3xl font-light text-gray-400 -mt-4">
+        {{ movie()!.original_title }}
+      </h3>
+      @if (movie()!.tagLine) {
+      <p class="tagline text-xl italic text-yellow-300/80">{{ movie()!.tagLine }}</p>
+      }
+
+      <!-- METADATOS (Rating, Fecha, Duración) -->
+      <div class="metadata flex flex-wrap items-center gap-x-6 gap-y-2 text-lg">
+        <!-- Rating (Arreglado con paréntesis como descubrimos) -->
+        <div class="rating flex items-center gap-2 text-yellow-400 font-bold">
+          <span class="text-2xl">🍯</span>
+          <!--
+            Usar el pipe 'number' es más limpio si lo importas en el TS.
+            Si no, toFixed(1) funciona.
+            {{ movie()!.vote_average | number:'1.1-1' }}
+          -->
+          <span class="score text-2xl">{{ movie()!.vote_average.toFixed(1) }}</span>
+          <span class="votes text-gray-400 font-normal text-sm">
+            ({{ movie()!.vote_count }} votos)</span
+          >
+        </div>
+
+        <div class="info-item text-gray-300">
+          <strong>Estreno:</strong> {{ movie()?.release_date | date : 'dd/MM/yyyy' }}
+        </div>
+
+        <div class="info-item text-gray-300">
+          <strong>Duración:</strong> {{ formattedDuration() }}
+        </div>
+
+        <div class="info-item text-gray-300">
+          <strong>Estado:</strong> {{ translateStatus(movie()!.status) }}
+          <!-- Asegúrate de llamar a tu función translateStatus() -->
+        </div>
+      </div>
+
+      <!-- GÉNEROS -->
+      <div class="genres flex flex-wrap gap-2">
+        @for (genre of movie()!.genres; track genre) {
+        <span class="genre px-3 py-1 bg-gray-800 text-yellow-300 rounded-full text-sm font-medium">
+          {{ genre.name }}
+        </span>
+        }
+      </div>
+
+      <!-- SINOPSIS -->
+      <div class="overview mt-4">
+        <h2 class="text-2xl font-semibold mb-2 text-yellow-400">Sinopsis</h2>
+        <p class="text-gray-300 leading-relaxed text-base">{{ movie()!.overview }}</p>
+      </div>
+
+      <!-- FINANZAS (Usa CurrencyPipe para esto) -->
+      @if (movie()!.budget > 0 || movie()!.revenue > 0) {
+      <div class="financial mt-4 border-t border-gray-700 pt-4 flex flex-col sm:flex-row gap-6">
+        @if (movie()!.budget > 0){
+        <div class="info-item">
+          <strong>Presupuesto:</strong>
+          <span class="text-gray-300">{{ movie()!.budget | currency : 'USD' : '$' }}</span>
+        </div>
+        } @if (movie()!.revenue > 0){
+        <div class="info-item">
+          <strong>Recaudación:</strong>
+          <span class="text-gray-300">{{ movie()!.revenue | currency : 'USD' : '$' }}</span>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- PRODUCTORAS -->
+      @if (movie()!.production_companies.length > 0){
+      <div class="companies mt-4 border-t border-gray-700 pt-4">
+        <h2 class="text-2xl font-semibold mb-4 text-yellow-400">Productoras</h2>
+        <div class="company-list flex flex-wrap items-start gap-x-6 gap-y-4">
+          @for (company of movie()!.production_companies; track company) {
+          <div class="flex flex-col items-center text-center w-24 gap-2">
+            @if (company.logo_path){
+            <img
+              class="h-10 w-auto object-contain bg-white/90 rounded p-1"
+              [src]="moviesService.getImageUrl(company.logo_path, 'w200')"
+              [alt]="company.name"
+            />
+            } @else {
+            <div class="h-10 w-full flex items-center justify-center">
+              <span class="text-gray-500 text-xs">(Sin logo)</span>
+            </div>
+            }
+            <span class="text-xs text-gray-400"
+              >{{ company.name }} ({{ company.origin_country }})</span
+            >
+          </div>
+          }
+        </div>
+      </div>
+      }
+    </div>
+    <!-- Fin info-section -->
+  </div>
+  <!-- Fin content -->
+</div>
+<!-- Fin detail-container -->
+}
