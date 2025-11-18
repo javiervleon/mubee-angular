@@ -140,9 +140,7 @@ Las contribuciones son bienvenidas. Por favor:
 
 ## 📧 Contacto
 
-Tu Nombre - [@tu_twitter](https://twitter.com/tu_twitter)
-
-Link del proyecto: [https://github.com/tu-usuario/movies-dashboard](https://github.com/tu-usuario/movies-dashboard)
+Link del proyecto: [https://github.com/javiervleon/mubee-angular](https://github.com/javiervleon/mubee-angular)
 
 ## 🙏 Agradecimientos
 
